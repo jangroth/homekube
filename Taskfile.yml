@@ -1,0 +1,10 @@
+version: "3"
+
+tasks:
+  default:
+    desc: "List available tasks"
+    cmd: task --list
+
+  workspace-session:
+    desc: "Mint a 12 h Agent Vault session on a repo's bundle and write its token into a Coder workspace (-- <workspace> <repo>); needs infisical login"
+    cmd: ./scripts/workspace-session.sh {{.CLI_ARGS}}
