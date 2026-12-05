@@ -13,15 +13,22 @@ The coding agent that runs a task inside a workspace.
 _Avoid_: the agent
 
 **Workspace**:
-A Coder workspace: an isolated pod where one coding task runs.
+A Coder workspace: an isolated pod running the agent's environment, either a task workspace or a debug workspace.
 _Avoid_: sandbox, dev box
 
+**Task workspace**:
+A workspace Hermes creates to run one task; it reaches GitHub only through a session on its repo's bundle.
+_Avoid_: runner
+
+**Debug workspace**:
+A workspace the owner creates to inspect the agent's environment; it has no GitHub access.
+
 **Task**:
-One issue handed to one workspace, from claim to PR or failure.
+One issue handed to one task workspace, from claim to PR or failure.
 _Avoid_: job, run
 
 **Template**:
-The Coder template that defines what a workspace is.
+A Coder template that defines one kind of workspace.
 
 **Routine**:
 A scheduled Claude Code agent in the cloud that implements issues.
