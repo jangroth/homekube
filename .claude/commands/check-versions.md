@@ -18,17 +18,13 @@ Build a combined list: component name, Helm repo URL (if applicable), chart name
 
 ## Step 2 — Look up latest versions
 
-**Helm charts** — add repos and query:
+**Helm charts** — add one repo per distinct `repoURL` collected in Step 1, plus the repos of the Ansible-managed charts, then update:
 
 ```sh
-helm repo add argo https://argoproj.github.io/argo-helm
-helm repo add cilium https://helm.cilium.io
-helm repo add longhorn https://charts.longhorn.io
-helm repo add metrics-server https://kubernetes-sigs.github.io/metrics-server
-helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
-helm repo add grafana https://grafana.github.io/helm-charts
-helm repo add kubernetes-dashboard https://kubernetes.github.io/dashboard
-helm repo add bitnami https://charts.bitnami.com/bitnami
+helm repo add argo https://argoproj.github.io/argo-helm    # argocd_helm_chart_version
+helm repo add cilium https://helm.cilium.io                # cilium_version
+helm repo add longhorn https://charts.longhorn.io          # longhorn_version
+helm repo add <name> <repoURL>                             # each Application repoURL
 helm repo update
 ```
 
